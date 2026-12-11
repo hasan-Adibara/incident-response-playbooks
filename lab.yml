@@ -1,0 +1,22 @@
+# Lab for incident-response-playbooks. The containment calculator is offline
+# math plus a runbook parser, so the lab is a tabletop container: it runs the
+# fixture runbook through the checker, and the quarterly tabletop exercise
+# re-runs it against the runbook your team actually maintains.
+#
+# One-shot (from this directory):
+#   docker compose up -d
+#   docker compose exec tabletop python /poc.py
+#   # score YOUR runbook: edit the RUNBOOK list in the poc to match your
+#   # runbook's ordered steps, then:
+#   python ../v5-poc/incident-response-playbooks-poc.py --data-gb 500
+#   docker compose down -v
+#
+# The exit code is the tabletop verdict: 1 while any destructive step
+# precedes volatile capture or isolation precedes capture.
+
+services:
+  tabletop:
+    image: python:3.12-alpine
+    volumes:
+      - ../v5-poc/incident-response-playbooks-poc.py:/poc.py:ro
+    command: python /poc.py
